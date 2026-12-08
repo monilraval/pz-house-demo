@@ -277,6 +277,9 @@ section{position:relative}
 .tl .when{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-600);margin-bottom:6px}
 .tl h3{font-size:1.5rem;margin-bottom:8px}
 .tl p{color:var(--ink-soft)}
+.timeline::before,.timeline::after{z-index:0}
+.tl{z-index:1}
+.tl .dot{z-index:3;isolation:isolate}
 .intro-p{max-width:660px;color:var(--ink-soft);font-size:1.1rem}
 
 /* ---------- values ---------- */
