@@ -160,7 +160,7 @@ section{position:relative}
 
 /* ---------- marquee ---------- */
 .marquee{margin-top:clamp(56px,8vw,96px);margin-bottom:clamp(40px,6vw,72px);position:relative;z-index:2;background:var(--blue-800);color:#fff;overflow:hidden;padding:18px 0;}
-.marquee-track{display:flex;width:max-content;animation:marq 48s linear infinite}
+.marquee-track{display:flex;width:max-content;animation:none}
 .marquee span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--serif);font-weight:600;font-size:1.35rem;white-space:nowrap}
 .marquee span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue-300)}
 @keyframes marq{to{transform:translateX(-50%)}}
@@ -655,6 +655,19 @@ function renderMarquee(){
   var html = names.map(function(n){ return "<span>"+n.replace(/&/g,"&amp;")+"</span>"; }).join("");
   $("#marquee").innerHTML = html + html;
 }
+
+
+(function(){
+  var mq=document.querySelector(".marquee"), tr=document.getElementById("marquee"), pos=0, last=0;
+  if(!mq||!tr||(typeof reduce!=="undefined"&&reduce)) return;
+  function step(ts){
+    var dt=Math.min(48, ts-(last||ts)); last=ts;
+    var half=tr.scrollWidth/2;
+    if(half>0){ pos=(pos+dt*0.04)%half; mq.scrollLeft=pos; }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
 
 /* ---------- products ---------- */
 var CATS = ["grains","pulses","oils","spices","more"], cat = "all";
