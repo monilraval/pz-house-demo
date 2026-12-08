@@ -206,6 +206,16 @@ section{position:relative}
 .pcard h3{font-family:var(--sans);font-weight:700;font-size:.98rem;margin-top:12px;color:var(--ink);transform:translateZ(16px);letter-spacing:0}
 .pcard small{display:inline-block;margin-top:6px;font-size:.74rem;font-weight:700;color:var(--blue-600);background:var(--blue-50);border-radius:999px;padding:3px 10px;transform:translateZ(12px)}
 .pcard small.loose{background:var(--blue-700);color:#fff;margin-left:4px}
+.grid{perspective:none}
+.pcard .pimg,.pcard h3,.pcard small{transform:none!important}
+.pcard{transform-style:flat}
+.brand-text strong{white-space:normal;line-height:1.12}
+.ring-card span{height:3em;line-height:1.2;overflow:hidden}
+@media (max-width:560px){
+  .ring-card span{font-size:.7rem;height:3.2em;padding:6px 0 0}
+  .ring-wrap{height:250px}
+  .brand-text{max-width:170px}.brand-text strong{font-size:.82rem}
+}
 .pcard.tilting{box-shadow:0 26px 40px -22px rgba(11,42,87,.5)}
 .more-note{margin-top:26px;text-align:center;color:var(--ink-soft);font-weight:500}
 
