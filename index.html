@@ -216,6 +216,13 @@ section{position:relative}
   .ring-wrap{height:250px}
   .brand-text{max-width:170px}.brand-text strong{font-size:.82rem}
 }
+.ring-ctrl button{flex:0 0 46px}
+.ring-cap{flex:1 1 auto;min-width:0;max-width:420px}
+@media (max-width:560px){
+  .ring-ctrl{gap:8px}
+  .ring-cap strong{font-size:1.08rem;line-height:1.2}
+  .ring-wrap{margin-top:-36px;height:236px}
+}
 .pcard.tilting{box-shadow:0 26px 40px -22px rgba(11,42,87,.5)}
 .more-note{margin-top:26px;text-align:center;color:var(--ink-soft);font-weight:500}
 
@@ -722,7 +729,7 @@ function buildRing(){
   });
   ringLabels();
 }
-function ringLabels(){ items.forEach(function(d,i){ var s=$("span",d); if(s) s.textContent = pName(PRODUCTS[i]); }); }
+function ringLabels(){ items.forEach(function(d,i){ var s=$("span",d); if(s) s.textContent = pName(PRODUCTS[i]).replace(/\s*\(.*$/,''); }); }
 function norm(a){ a%=360; return a<0?a+360:a; }
 function frontIndex(){ return Math.round(norm(-ang)/step) % N; }
 function updateRingCaption(){ var p=PRODUCTS[frontIndex()]; if(!p) return; $("#ringName").textContent=pName(p); $("#ringCat").textContent=t("catName_"+p.cat); }
